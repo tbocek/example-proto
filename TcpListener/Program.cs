@@ -19,8 +19,8 @@ class TcpListenerExample
         int n = await client.GetStream().ReadAsync(buffer, 0, buffer.Length);
         Console.WriteLine(
             $"read: {n}, $addr: {client.Client.RemoteEndPoint}, " +
-            $"data: [{BitConverter.ToString(buffer, 0, n)}], " +
-            $"decoded: {Encoding.UTF8.GetString(buffer, 1, n - 1)}"
+            $"code: [{(uint)buffer[0]}], " +
+            $"msg: {Encoding.UTF8.GetString(buffer, 1, n - 1)}"
         );
         client.Close();
     }
