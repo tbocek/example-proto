@@ -1,0 +1,8 @@
+[package]
+name = "asn1_example"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+rasn = "0.28.1"
+rasn-derive = "0.28.1"
