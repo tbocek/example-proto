@@ -1,0 +1,16 @@
+{
+    auto_https off
+}
+
+:8080 {
+    rate_limit {
+        zone api_zone {
+            key {remote_host}
+            events 100
+            window 1m
+        }
+    }
+    
+    file_server
+    root * /srv
+}
